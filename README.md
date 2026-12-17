@@ -1,5 +1,5 @@
 # Commander Po 1.2.9
-
+<img width="461" height="586" alt="Screenshot_20261217_003605" src="https://github.com/user-attachments/assets/98ae4543-c045-4774-bce1-f743ac616e19" />
 ## Version 1.2.9 overview
 
 Version 1.2.9 fixes the dock layout and moves active-tab lookup and ChatGPT message delivery into the privileged background context. It also repairs Unpin from the embedded dock and retains the verified submission and Mozilla consent model.
@@ -14,6 +14,7 @@ Version 1.2.9 fixes the dock layout and moves active-tab lookup and ChatGPT mess
 - Added composer-clear confirmation and safer failure reporting.
 
 ## What changed in 1.2.3
+
 
 - Fixed Send sequencing: insert the report into an empty composer first, then wait for ChatGPT to render its Send control.
 - If the Send control does not appear or is disabled, retain the report in the composer for manual submission.
