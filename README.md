@@ -1,5 +1,9 @@
 # Commander Po 1.2.9
+
+
 <img width="461" height="586" alt="Screenshot_20261217_003605" src="https://github.com/user-attachments/assets/98ae4543-c045-4774-bce1-f743ac616e19" />
+
+
 ## Version 1.2.9 overview
 
 Version 1.2.9 fixes the dock layout and moves active-tab lookup and ChatGPT message delivery into the privileged background context. It also repairs Unpin from the embedded dock and retains the verified submission and Mozilla consent model.
