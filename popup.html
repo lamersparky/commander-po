@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commander Po</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="topbar">
+    <img src="icons/commander-po-48.png" alt="Commander Po mascot" class="logo">
+    <div class="brand">
+      <h1>Commander Po</h1>
+      <p>Shell Command Desk · ChatGPT</p>
+    </div>
+    <div class="topbar-actions">
+      <button id="dockToggleButton" class="quiet-button dock-toggle" type="button">Pin right</button>
+      <button id="aboutButton" class="quiet-button about-button" type="button">About</button>
+    </div>
+    <span class="version">v1.2.9</span>
+  </header>
+
+  <section class="statusbar">
+    <span id="statusDot" class="dot"></span>
+    <span id="statusText">Checking local helper…</span>
+  </section>
+
+  <section class="message-section" aria-labelledby="messageHeading">
+    <div class="message-heading">
+      <div>
+        <h2 id="messageHeading">Send a message to ChatGPT</h2>
+        <p>Your message text is sent to ChatGPT when you press Send. Commander Po activates ChatGPT’s Send control and verifies delivery.</p>
+      </div>
+    </div>
+    <textarea id="chatMessageInput" class="chat-message-input" rows="3" maxlength="100000" placeholder="Write your message…" aria-label="Message to send to ChatGPT"></textarea>
+    <div class="message-actions">
+      <span id="messageStatus" role="status" aria-live="polite">Only sent when you press Send.</span>
+      <button id="sendMessageButton" class="execute send-message" type="button">Send to ChatGPT</button>
+    </div>
+  </section>
+
+  <main>
+    <div class="section-head">
+      <div>
+        <h2>Detected commands</h2>
+        <p id="countText">Watching this ChatGPT conversation</p>
+      </div>
+      <div class="section-actions">
+        <button id="treeToggleButton" class="quiet-button" type="button" disabled>Expand all</button>
+        <button id="clearButton" class="quiet-button" type="button">Clear all</button>
+      </div>
+    </div>
+    <div id="emptyState" class="empty-state" hidden>
+      <strong>No shell commands detected yet.</strong>
+      <span>Open a ChatGPT conversation and look for fenced bash, shell, terminal, or recognizable command snippets.</span>
+    </div>
+    <div id="commandList" class="command-list"></div>
+  </main>
+
+
+  <footer>
+    <span>Inspect the full command before selecting Execute locally.</span>
+    <span class="footer-mark">&gt;_</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

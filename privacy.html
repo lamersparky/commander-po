@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commander Po — Privacy Policy</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #080b1d; color: #f3f4ff; }
+    body { max-width: 760px; margin: 0 auto; padding: 28px 22px 48px; line-height: 1.65; }
+    h1, h2 { color: #a5f3fc; }
+    a { color: #c4b5fd; }
+    .muted { color: #a6acce; }
+    section { border: 1px solid #39305e; border-radius: 12px; padding: 16px 18px; margin: 16px 0; background: #11152b; }
+  </style>
+</head>
+<body>
+  <h1>Commander Po Privacy Policy</h1>
+  <p class="muted">Version 1.2.9 · Effective December 16, 2026</p>
+
+  <section>
+    <h2>Summary</h2>
+    <p>Commander Po is a Firefox extension that detects likely shell commands in ChatGPT conversations, stores command records in Firefox extension-local storage, and can execute a command through a separate native helper installed on the same computer. It does not send browsing history, conversation scans, detected commands, or command output to the developer.</p>
+  </section>
+
+  <section>
+    <h2>What stays on your device</h2>
+    <p>Detected command text, its source-page title and URL, timestamps, execution results, and the right-side dock preference are stored in Firefox extension-local storage. When you select <strong>Execute locally</strong>, the selected command text detected from the ChatGPT page is passed through Firefox Native Messaging to the Commander Po helper on your computer. Firefox requests the optional <strong>website content</strong> data permission at that point. The helper runs it through Bash as your logged-in user and returns the captured result to the extension. The helper is local, but commands can themselves access files, the network, or other system resources according to their contents and your privileges. Review each command before executing it. Commander Po does not send command records or results to the developer.</p>
+  </section>
+
+  <section>
+    <h2>What may be sent to ChatGPT</h2>
+    <p>Commander Po can submit a message that you write in its message box, or an execution report that you explicitly choose to send. This happens only after you press <strong>Send to ChatGPT</strong> or <strong>Send report to ChatGPT</strong> and grant Firefox's optional <em>personal communications</em> data permission. Commander Po inserts the content into the ChatGPT composer, activates ChatGPT's visible Send control, and checks that the message appears in the conversation as a new user message.</p>
+    <p>The message is transmitted by ChatGPT's website using your existing ChatGPT session. It is handled under the terms and privacy practices of the service you use. Commander Po's developer does not receive a copy.</p>
+  </section>
+
+  <section>
+    <h2>Permissions</h2>
+    <p><strong>storage</strong> saves the local command queue and dock preference. <strong>nativeMessaging</strong> connects to the separately installed local shell helper. <strong>clipboardWrite</strong> supports the Copy actions. The background script uses Firefox's Tabs API only to check whether the active tab is a ChatGPT page, relay a user-initiated message to that page, and open the bundled About page. The extension does not request the broad <strong>tabs</strong> permission; the declared ChatGPT host permissions scope tab URL access. The active tab URL is not stored or sent to the developer. The ChatGPT host permissions allow command detection and delivery only on chatgpt.com and chat.openai.com. Firefox's optional <strong>websiteContent</strong> data permission gates handing a selected ChatGPT command to the local Bash helper. Optional <strong>personalCommunications</strong> gates user-initiated messages and execution reports sent to ChatGPT.</p>
+  </section>
+
+  <section>
+    <h2>Private Browsing</h2>
+    <p>Commander Po is disabled in Firefox Private Browsing windows. The add-on does not scan or store command content from private sessions.</p>
+  </section>
+
+  <section>
+    <h2>Retention and control</h2>
+    <p>You can dismiss individual command records or clear the complete queue from Commander Po. Uninstalling the extension removes its extension-local data according to Firefox's extension storage lifecycle. You can revoke the optional data permission in Firefox's Add-ons Manager.</p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>Developer: Steven Christopher Lamer<br>
+    Email: <a href="mailto:dofsparky@atomicmail.io">dofsparky@atomicmail.io</a><br>
+    Project: <a href="https://lamersparky.github.io/let-there-be-source/">Let There Be Source</a></p>
+  </section>
+</body>
+</html>

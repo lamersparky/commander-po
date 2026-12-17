@@ -1,0 +1,75 @@
+{
+  "manifest_version": 3,
+  "name": "Commander Po — ChatGPT Shell Command Desk",
+  "short_name": "Commander Po",
+  "version": "1.2.10",
+  "description": "Dock a command desk beside ChatGPT, send messages explicitly, and review and run shell commands through a local helper.",
+  "homepage_url": "https://lamersparky.github.io/let-there-be-source/",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "commander-po@domainoflamer.local",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ],
+        "optional": [
+          "personalCommunications",
+          "websiteContent"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage",
+    "nativeMessaging",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "popup.html"
+      ],
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ]
+    }
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "action": {
+    "default_title": "Commander Po — Shell Command Desk",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/commander-po-16.png",
+      "32": "icons/commander-po-32.png",
+      "48": "icons/commander-po-48.png"
+    }
+  },
+  "icons": {
+    "48": "icons/commander-po-48.png",
+    "96": "icons/commander-po-96.png",
+    "128": "icons/commander-po-128.png"
+  },
+  "incognito": "not_allowed"
+}
